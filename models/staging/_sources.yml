@@ -1,0 +1,23 @@
+version: 2
+
+# Tablas crudas que cargo Airbyte en MotherDuck (base airbyte_curso, esquema main)
+sources:
+  - name: pokeapi
+    description: "Datos de PokeAPI cargados con Airbyte"
+    database: airbyte_curso
+    schema: main
+    tables:
+      - name: pokemon
+        description: "Un registro por Pokemon sincronizado (bulbasaur)"
+
+  - name: github
+    description: "Datos de la API de GitHub cargados con Airbyte (repositorio PokeAPI/pokeapi)"
+    database: airbyte_curso
+    schema: main
+    tables:
+      - name: commits
+        description: "Un registro por commit en cada rama"
+      - name: branches
+        description: "Un registro por rama"
+      - name: repositories
+        description: "Un registro por repositorio"
