@@ -1,7 +1,5 @@
 # Proyecto dbt - Clase 5
 
-Proyecto dbt que transforma los datos que cargué con Airbyte en MotherDuck (base `airbyte_curso`).
-
 ## Fuentes
 
 - **pokeapi:** tabla `pokemon`
