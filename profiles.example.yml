@@ -1,3 +1,5 @@
+# Copiar este archivo a  C:\Users\<tu_usuario>\.dbt\profiles.yml
+# El token NO va aqui: se lee de la variable de entorno MOTHERDUCK_TOKEN
 mi_proyecto_dbt:
   target: dev
   outputs:

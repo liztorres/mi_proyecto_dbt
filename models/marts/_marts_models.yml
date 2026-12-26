@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: obt_commits
+    description: "One Big Table para analizar commits. Un registro por commit en cada rama, con los datos del autor, la fecha, la rama y el repositorio."
+    data_tests:
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          arguments:
+            column_list: ["commit_sha", "branch_name"]
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+    columns:
+      - name: commit_sha
+        description: "Identificador del commit."
+        data_tests:
+          - not_null
+      - name: commit_message
+        description: "Mensaje del commit."
+      - name: committed_at
+        description: "Fecha y hora del commit."
+      - name: is_merge
+        description: "Verdadero si el commit es un merge."
+      - name: commit_date
+        description: "Fecha del commit, sin la hora."
+      - name: commit_year
+        description: "Año del commit."
+      - name: commit_month
+        description: "Mes del commit (1 a 12)."
+      - name: author_login
+        description: "Usuario de GitHub del autor."
+      - name: author_name
+        description: "Nombre del autor."
+      - name: branch_name
+        description: "Rama en la que aparece el commit."
+        data_tests:
+          - not_null
+      - name: is_default_branch
+        description: "Verdadero si la rama es la rama principal."
+      - name: repository_full_name
+        description: "Repositorio del commit."
+      - name: repository_stars
+        description: "Estrellas del repositorio al momento de la carga."

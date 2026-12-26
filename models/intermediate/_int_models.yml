@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_github__commits_enriched
+    description: "Une cada commit con los datos de su rama y de su repositorio."
+    columns:
+      - name: commit_sha
+        description: "Identificador del commit."
+      - name: branch_name
+        description: "Rama en la que aparece el commit."
+      - name: is_merge
+        description: "Verdadero si el commit tiene más de un padre."
+      - name: is_default_branch
+        description: "Verdadero si la rama es la rama principal del repositorio."
+      - name: repository_full_name
+        description: "Repositorio del commit."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_github__repositories')
+                field: repository_full_name

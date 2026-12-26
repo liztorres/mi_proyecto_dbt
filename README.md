@@ -22,10 +22,21 @@ Las fuentes están definidas en `models/staging/_sources.yml`.
 
 Staging e intermediate se crean como vistas y el mart como tabla.
 
+## Tests (Clase 6)
+
+Los tests y la documentación están en los archivos `_stg_models.yml`, `_int_models.yml` y `_marts_models.yml`.
+
+- **Tests genéricos:** `unique` y `not_null` en las claves de cada modelo, y un `relationships` entre los commits y el repositorio.
+- **dbt-expectations:** rango de la altura del Pokémon, formato del SHA del commit (40 caracteres hexadecimales), unicidad de commit + rama y cantidad mínima de filas en `obt_commits`.
+- **Tests singulares** (carpeta `tests/`):
+  - `assert_pokemon_positive_stats`: altura y peso mayores a cero y experiencia no negativa.
+  - `assert_commits_not_in_future`: ningún commit con fecha futura.
+
 ## Cómo ejecutarlo
 
 ```
 pip install -r requirements.txt
+dbt deps
 dbt debug
 dbt build
 dbt docs generate

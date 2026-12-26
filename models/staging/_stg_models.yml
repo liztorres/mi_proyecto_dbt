@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_pokeapi__pokemon
+    description: "Datos del Pokémon cargado desde PokeAPI, con columnas renombradas."
+    columns:
+      - name: pokemon_id
+        description: "Identificador del Pokémon en PokeAPI."
+        data_tests:
+          - unique
+          - not_null
+      - name: pokemon_name
+        description: "Nombre del Pokémon en minúsculas."
+        data_tests:
+          - not_null
+      - name: height
+        description: "Altura en decímetros."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 1
+                max_value: 200
+      - name: weight
+        description: "Peso en hectogramos."
+      - name: base_experience
+        description: "Experiencia base que da el Pokémon."
+      - name: loaded_at
+        description: "Fecha y hora en que Airbyte cargó el registro."
+
+  - name: stg_github__commits
+    description: "Commits del repositorio de GitHub. Un registro por commit en cada rama. Extrae los datos del JSON del commit y del autor."
+    columns:
+      - name: commit_sha
+        description: "Identificador del commit (SHA de 40 caracteres)."
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[0-9a-f]{40}$"
+      - name: branch_name
+        description: "Rama en la que aparece el commit."
+        data_tests:
+          - not_null
+      - name: repository_full_name
+        description: "Repositorio en formato dueño/nombre."
+      - name: committed_at
+        description: "Fecha y hora del commit."
+        data_tests:
+          - not_null
+      - name: commit_message
+        description: "Mensaje del commit."
+      - name: author_login
+        description: "Usuario de GitHub del autor. Puede ser nulo si el email no está vinculado a una cuenta."
+      - name: author_name
+        description: "Nombre del autor según el commit."
+      - name: parent_count
+        description: "Cantidad de commits padre. Más de 1 indica un merge."
+
+  - name: stg_github__branches
+    description: "Ramas del repositorio de GitHub."
+    columns:
+      - name: branch_name
+        description: "Nombre de la rama."
+        data_tests:
+          - not_null
+      - name: repository_full_name
+        description: "Repositorio al que pertenece la rama."
+      - name: is_protected
+        description: "Indica si la rama está protegida."
+      - name: last_commit_sha
+        description: "SHA del último commit de la rama."
+
+  - name: stg_github__repositories
+    description: "Datos del repositorio de GitHub."
+    columns:
+      - name: repository_id
+        description: "Identificador del repositorio en GitHub."
+        data_tests:
+          - unique
+          - not_null
+      - name: repository_full_name
+        description: "Nombre completo del repositorio (dueño/nombre)."
+        data_tests:
+          - unique
+          - not_null
+      - name: language
+        description: "Lenguaje principal del repositorio."
+      - name: stargazers_count
+        description: "Cantidad de estrellas."
+      - name: default_branch
+        description: "Rama principal del repositorio."
