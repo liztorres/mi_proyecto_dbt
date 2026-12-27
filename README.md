@@ -1,5 +1,7 @@
 # Proyecto dbt - Clase 5
 
+Proyecto dbt que transforma los datos que cargué con Airbyte en MotherDuck (base `airbyte_curso`).
+
 ## Fuentes
 
 - **pokeapi:** tabla `pokemon`
@@ -18,7 +20,7 @@ Las fuentes están definidas en `models/staging/_sources.yml`.
 | Intermediate | `int_github__commits_enriched` | Une cada commit con su rama y su repositorio |
 | Mart | `obt_commits` | One Big Table con un registro por commit y rama |
 
-Staging e intermediate se crean como vistas y el mart como tabla.
+Staging e intermediate se crean como vistas y el mart como tabla. Cada capa va a su propio esquema en MotherDuck: `main_staging`, `main_intermediate` y `main_marts`.
 
 ## Tests (Clase 6)
 
@@ -42,3 +44,19 @@ dbt docs serve
 ```
 
 El archivo `profiles.yml` no está en el repositorio. Hay un ejemplo en `profiles.example.yml`. El token de MotherDuck se lee de la variable de entorno `MOTHERDUCK_TOKEN`.
+
+## Orquestación con Prefect (Clase 7)
+
+El archivo `flows/pipeline.py` tiene un flow de Prefect que:
+
+1. Ejecuta los syncs de Airbyte (PokeAPI y GitHub → MotherDuck) usando la API de Airbyte.
+2. Espera a que terminen y después ejecuta `dbt build`.
+
+La configuración va en un archivo `.env` (hay un ejemplo en `.env.example`). El `.env` no se sube a GitHub porque tiene claves.
+
+```
+prefect server start
+python flows/pipeline.py
+```
+
+Con `python flows/pipeline.py serve` el pipeline queda programado para correr todos los días a las 6:00.
